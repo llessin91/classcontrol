@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#9C3D1E" />
+  <title>ClassControl — Gestão de sala de aula</title>
+  <meta name="description" content="Sistema rápido para professores do ensino fundamental gerenciarem presença, comportamento e participação em tempo real." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ========================== TELA: LOGIN/CADASTRO ========================== -->
+  <section id="view-auth" class="view view-auth">
+    <div class="auth-shell">
+      <aside class="auth-side" aria-hidden="true">
+        <div class="auth-side__inner">
+          <div class="auth-brand">
+            <div class="auth-brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M4 8 L16 4 L28 8 L28 22 L16 26 L4 22 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M16 4 L16 26" stroke="currentColor" stroke-width="2"/>
+                <circle cx="16" cy="15" r="2.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="auth-brand__name">ClassControl</span>
+          </div>
+          <h1 class="auth-side__title">A sala de aula <em>fluindo</em> em tempo real.</h1>
+          <p class="auth-side__lede">Registre presença, comportamento e participação em um clique. Sem planilhas. Sem fricção. Durante a aula.</p>
+
+          <ul class="auth-side__list">
+            <li><span>01</span>Chamada em segundos</li>
+            <li><span>02</span>Histórico por aluno</li>
+            <li><span>03</span>Relatórios automáticos</li>
+            <li><span>04</span>Alertas de risco</li>
+          </ul>
+
+          <div class="auth-side__quote">
+            <p>"Reduzi minha papelada à metade já na primeira semana."</p>
+            <span>— Profª. Helena, 3º ano</span>
+          </div>
+        </div>
+        <div class="auth-side__pattern" aria-hidden="true"></div>
+      </aside>
+
+      <div class="auth-main">
+        <header class="auth-main__top">
+          <div class="brand-mini">
+            <span class="brand-mini__dot"></span>
+            <span class="brand-mini__name">ClassControl</span>
+          </div>
+          <span class="auth-main__tag">Beta · 2026</span>
+        </header>
+
+        <div class="auth-main__body">
+          <!-- Login -->
+          <form id="form-login" class="auth-form" autocomplete="on">
+            <p class="auth-form__eyebrow">Bem-vinda de volta</p>
+            <h2 class="auth-form__title">Entrar na sua conta</h2>
+
+            <label class="field">
+              <span>E-mail</span>
+              <input type="email" name="email" required placeholder="voce@escola.com.br" />
+            </label>
+            <label class="field">
+              <span>Senha</span>
+              <input type="password" name="password" required placeholder="••••••••" />
+            </label>
+
+            <div class="auth-form__row">
+              <label class="checkbox">
+                <input type="checkbox" name="remember" />
+                <span>Lembrar de mim</span>
+              </label>
+              <button type="button" class="link" data-forgot>Esqueci minha senha</button>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--block">Entrar</button>
+
+            <p class="auth-form__alt">
+              Primeira vez aqui?
+              <button type="button" class="link link--strong" data-switch="signup">Criar conta</button>
+            </p>
+          </form>
+
+          <!-- Cadastro -->
+          <form id="form-signup" class="auth-form hidden" autocomplete="on">
+            <p class="auth-form__eyebrow">Comece em 30 segundos</p>
+            <h2 class="auth-form__title">Criar sua conta</h2>
+
+            <label class="field">
+              <span>Seu nome</span>
+              <input type="text" name="name" required placeholder="Maria Silva" />
+            </label>
+            <label class="field">
+              <span>E-mail</span>
+              <input type="email" name="email" required placeholder="voce@escola.com.br" />
+            </label>
+            <label class="field">
+              <span>Senha</span>
+              <input type="password" name="password" required minlength="4" placeholder="Mínimo 4 caracteres" />
+            </label>
+
+            <button type="submit" class="btn btn--primary btn--block">Criar conta gratuita</button>
+
+            <p class="auth-form__alt">
+              Já tem conta?
+              <button type="button" class="link link--strong" data-switch="login">Entrar</button>
+            </p>
+          </form>
+
+          <!-- Recuperar senha -->
+          <form id="form-forgot" class="auth-form hidden" autocomplete="on">
+            <p class="auth-form__eyebrow">Sem problemas</p>
+            <h2 class="auth-form__title">Recuperar senha</h2>
+
+            <label class="field">
+              <span>E-mail cadastrado</span>
+              <input type="email" name="email" required placeholder="voce@escola.com.br" />
+            </label>
+
+            <button type="submit" class="btn btn--primary btn--block">Enviar instruções</button>
+
+            <p class="auth-form__alt">
+              <button type="button" class="link link--strong" data-switch="login">← Voltar para o login</button>
+            </p>
+          </form>
+        </div>
+
+        <footer class="auth-main__foot">
+          <span>© 2026 ClassControl</span>
+          <span>Feito para professoras e professores reais.</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================== TELA: TURMAS (HOME) ========================== -->
+  <section id="view-turmas" class="view hidden">
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M4 8 L16 4 L28 8 L28 22 L16 26 L4 22 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M16 4 L16 26" stroke="currentColor" stroke-width="2"/>
+              <circle cx="16" cy="15" r="2.5" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand__name">ClassControl</span>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <span class="userchip" data-user-name>—</span>
+        <button class="btn btn--icon" data-action="open-settings" title="Configurações" aria-label="Configurações">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+        <button class="btn btn--ghost btn--sm" data-logout>Sair</button>
+      </div>
+    </header>
+
+    <main class="page page--home">
+      <div class="page__hero">
+        <div>
+          <p class="eyebrow">Suas turmas</p>
+          <h1 class="title-display">Olá, <span data-user-firstname>professora</span>.</h1>
+          <p class="subtitle">Selecione uma turma para entrar no <strong>Modo Aula</strong> ou crie uma nova.</p>
+        </div>
+        <button class="btn btn--primary" data-action="new-turma">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Nova turma
+        </button>
+      </div>
+
+      <div class="stats-grid" id="home-stats"></div>
+
+      <!-- Banner de avisos próximos (eventos dentro do prazo de aviso) -->
+      <div id="home-avisos" class="avisos-banner hidden"></div>
+
+      <div id="turmas-grid" class="turmas-grid"></div>
+    </main>
+  </section>
+
+  <!-- ========================== TELA: TURMA ========================== -->
+  <section id="view-turma" class="view hidden">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="btn btn--ghost btn--sm" data-action="back-home">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Turmas
+        </button>
+        <div class="topbar__divider"></div>
+        <div class="topbar__title">
+          <strong data-turma-nome>—</strong>
+          <span class="dot"></span>
+          <span data-turma-periodo>—</span>
+          <span class="dot"></span>
+          <span data-turma-alunos>0 alunos</span>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <span class="userchip userchip--small" data-current-date></span>
+        <button class="iconbtn" data-action="open-config" title="Configurações da turma" aria-label="Configurações">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="10" cy="10" r="2.5"/>
+            <path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M4.7 15.3l1.3-1.3M14 6l1.3-1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="btn btn--ghost btn--sm" data-logout>Sair</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab is-active" data-tab="aula"><span class="tab__icon">●</span> Modo Aula</button>
+      <button class="tab" data-tab="visao">Visão da Turma</button>
+      <button class="tab" data-tab="agenda">Agenda</button>
+      <button class="tab" data-tab="notas">Notas</button>
+      <button class="tab" data-tab="boletim">Boletim</button>
+      <button class="tab" data-tab="alunos">Alunos</button>
+      <button class="tab" data-tab="relatorios">Relatórios</button>
+      <button class="tab" data-tab="ocorrencias">Ocorrências</button>
+    </nav>
+
+    <!-- TAB: MODO AULA -->
+    <section class="tab-pane is-active" data-pane="aula">
+      <div class="aula-toolbar">
+        <div class="aula-toolbar__left">
+          <h2 class="page-title">Modo Aula</h2>
+          <span class="aula-date" data-aula-date></span>
+        </div>
+        <div class="aula-toolbar__right">
+          <button class="btn btn--ghost btn--sm" data-action="reset-day">Limpar dia</button>
+        </div>
+      </div>
+
+      <div class="aula-focus">
+        <span class="aula-focus__label">Foco:</span>
+        <div class="filters">
+          <button class="chip is-active" data-focus="presenca">📋 Chamada</button>
+          <button class="chip" data-focus="comportamento">😊 Comportamento</button>
+          <button class="chip" data-focus="participacao">🙋 Participação</button>
+          <button class="chip" data-focus="atividade">📚 Atividade</button>
+          <button class="chip" data-focus="all">Tudo</button>
+        </div>
+      </div>
+
+      <div class="aula-progress">
+        <div class="aula-progress__bar"><span data-progress-bar style="width:0%"></span></div>
+        <span class="aula-progress__label" data-progress-label>0 de 0 alunos com chamada</span>
+      </div>
+
+      <div id="aula-list" class="aula-list"></div>
+
+      <div id="aula-empty" class="empty-state hidden">
+        <div class="empty-state__art" aria-hidden="true">📚</div>
+        <h3>Nenhum aluno cadastrado ainda</h3>
+        <p>Adicione alunos para começar a registrar a aula.</p>
+        <button class="btn btn--primary btn--sm" data-action="new-aluno">Adicionar aluno</button>
+      </div>
+    </section>
+
+    <!-- TAB: VISÃO -->
+    <section class="tab-pane" data-pane="visao">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">Visão da Turma</h2>
+          <p class="page-sub">Status automático com base nos últimos registros.</p>
+        </div>
+        <div class="filters">
+          <button class="chip is-active" data-filter="all">Todos</button>
+          <button class="chip" data-filter="problema">Com atenção</button>
+          <button class="chip" data-filter="faltosos">Faltosos</button>
+          <button class="chip" data-filter="comportamento">Comportamento</button>
+        </div>
+      </div>
+      <div id="visao-grid" class="visao-grid"></div>
+    </section>
+
+    <!-- TAB: AGENDA -->
+    <section class="tab-pane" data-pane="agenda">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">Agenda da turma</h2>
+          <p class="page-sub">Provas, lembretes e eventos importantes. Eventos próximos aparecem em destaque na home.</p>
+        </div>
+        <button class="btn btn--primary btn--sm" data-action="new-evento">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Novo evento
+        </button>
+      </div>
+
+      <div class="filters" style="margin-bottom:18px;">
+        <button class="chip is-active" data-ev-filter="upcoming">Próximos</button>
+        <button class="chip" data-ev-filter="all">Todos</button>
+        <button class="chip" data-ev-filter="past">Passados</button>
+      </div>
+
+      <div id="agenda-list" class="agenda-list"></div>
+    </section>
+
+    <!-- TAB: NOTAS -->
+    <section class="tab-pane" data-pane="notas">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">Notas</h2>
+          <p class="page-sub">Lance as notas de cada aluno por matéria. A média é calculada automaticamente.</p>
+        </div>
+      </div>
+
+      <div class="nota-help">
+        <span>💡</span>
+        <span>Dica: digite a nota e pressione <strong>Tab</strong> ou <strong>Enter</strong> para passar à próxima célula. As notas são salvas automaticamente. Você pode configurar matérias e bimestres em <strong>Configurações</strong>.</span>
+      </div>
+
+      <div class="notas-toolbar">
+        <div class="notas-toolbar__left">
+          <label class="field" style="margin:0;min-width:160px;">
+            <span>Bimestre</span>
+            <select id="notas-bimestre"></select>
+          </label>
+          <label class="field" style="margin:0;min-width:200px;">
+            <span>Matéria</span>
+            <select id="notas-materia"></select>
+          </label>
+        </div>
+      </div>
+
+      <div id="notas-table-wrap" class="notas-table-wrap"></div>
+    </section>
+
+    <!-- TAB: BOLETIM -->
+    <section class="tab-pane" data-pane="boletim">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">Boletim consolidado</h2>
+          <p class="page-sub">Visão geral de todos os alunos com médias por matéria, faltas e situação.</p>
+        </div>
+        <div class="filters">
+          <button class="btn btn--ghost btn--sm" data-action="export-boletim-pdf">Exportar PDF</button>
+        </div>
+      </div>
+
+      <div class="filters" style="margin-bottom:14px;">
+        <button class="chip is-active" data-bol-bim="all">Acumulado</button>
+      </div>
+
+      <div id="boletim-summary" class="boletim-summary"></div>
+      <div id="boletim-table-wrap" class="boletim-table-wrap"></div>
+    </section>
+
+    <!-- TAB: ALUNOS -->
+    <section class="tab-pane" data-pane="alunos">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">Alunos</h2>
+          <p class="page-sub">Cadastro e edição da lista da turma.</p>
+        </div>
+        <button class="btn btn--primary btn--sm" data-action="new-aluno">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Novo aluno
+        </button>
+      </div>
+      <div id="alunos-list" class="alunos-list"></div>
+    </section>
+
+    <!-- TAB: RELATÓRIOS -->
+    <section class="tab-pane" data-pane="relatorios">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">Relatórios automáticos</h2>
+          <p class="page-sub">Gerados a partir dos registros. Edite antes de exportar.</p>
+        </div>
+      </div>
+
+      <div class="reports-builder">
+        <div class="field-group">
+          <label class="field">
+            <span>Aluno</span>
+            <select id="report-aluno"></select>
+          </label>
+          <label class="field">
+            <span>Tipo</span>
+            <select id="report-tipo">
+              <option value="pedagogico">Pedagógico</option>
+              <option value="comportamental">Comportamental</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Período</span>
+            <select id="report-periodo">
+              <option value="semana">Última semana</option>
+              <option value="mes" selected>Último mês</option>
+              <option value="bimestre">Bimestre</option>
+              <option value="all">Todo o histórico</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Extensão</span>
+            <select id="report-extensao">
+              <option value="resumido">Resumido</option>
+              <option value="padrao" selected>Padrão</option>
+              <option value="estendido">Estendido</option>
+            </select>
+          </label>
+          <button class="btn btn--ghost" data-action="gen-report">Gerar com template</button>
+          <button class="btn btn--primary" data-action="gen-report-ia">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor"><path d="M10 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z"/></svg>
+            Gerar com IA
+          </button>
+        </div>
+      </div>
+
+      <div id="report-output" class="report-output hidden">
+        <div class="report-output__head">
+          <div>
+            <p class="eyebrow" data-report-tipo></p>
+            <h3 data-report-aluno></h3>
+            <span class="page-sub" data-report-periodo></span>
+            <span id="report-source-badge" class="report-source-badge hidden"></span>
+          </div>
+          <div class="report-output__actions">
+            <button class="btn btn--ghost btn--sm" data-action="copy-report">Copiar</button>
+            <button class="btn btn--primary btn--sm" data-action="export-pdf">Exportar PDF</button>
+          </div>
+        </div>
+        <div class="report-stats" id="report-stats"></div>
+        <textarea id="report-text" class="report-textarea" rows="14" spellcheck="true"></textarea>
+        <p class="report-output__hint">Edite livremente. O texto exportado em PDF refletirá suas alterações.</p>
+      </div>
+    </section>
+
+    <!-- TAB: OCORRÊNCIAS -->
+    <section class="tab-pane" data-pane="ocorrencias">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">Ocorrências formais</h2>
+          <p class="page-sub">Registros descritivos para situações que merecem documentação.</p>
+        </div>
+        <button class="btn btn--primary btn--sm" data-action="new-ocorrencia">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Nova ocorrência
+        </button>
+      </div>
+      <div id="ocorrencias-list" class="ocorrencias-list"></div>
+    </section>
+  </section>
+
+  <!-- ========================== TELA: ALUNO ========================== -->
+  <section id="view-aluno" class="view hidden">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="btn btn--ghost btn--sm" data-action="back-turma">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Voltar à turma
+        </button>
+        <div class="topbar__divider"></div>
+        <div class="topbar__title">
+          <strong data-aluno-nome>—</strong>
+          <span class="dot"></span>
+          <span data-aluno-turma>—</span>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <span class="status-pill" data-aluno-status>OK</span>
+        <button class="btn btn--ghost btn--sm" data-logout>Sair</button>
+      </div>
+    </header>
+
+    <main class="page page--aluno">
+      <div class="aluno-summary" id="aluno-summary"></div>
+
+      <div class="aluno-controls">
+        <h2 class="page-title">Linha do tempo</h2>
+        <div class="filters">
+          <button class="chip is-active" data-tl="semana">Semana</button>
+          <button class="chip" data-tl="mes">Mês</button>
+          <button class="chip" data-tl="bimestre">Bimestre</button>
+          <button class="chip" data-tl="all">Tudo</button>
+        </div>
+      </div>
+
+      <div id="timeline" class="timeline"></div>
+    </main>
+  </section>
+
+  <!-- ========================== TELA: CONFIGURAÇÕES ========================== -->
+  <section id="view-settings" class="view hidden">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="btn btn--ghost btn--sm" data-action="back-from-settings">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Voltar
+        </button>
+        <div class="topbar__divider"></div>
+        <div class="topbar__title">
+          <strong>Configurações</strong>
+        </div>
+      </div>
+      <div class="topbar__right">
+        <span class="userchip" data-user-name>—</span>
+        <button class="btn btn--ghost btn--sm" data-logout>Sair</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="page__hero">
+        <div>
+          <p class="eyebrow">Personalize seu sistema</p>
+          <h1 class="title-display">Configurações</h1>
+          <p class="subtitle">Ajuste matérias, bimestres, médias mínimas e dados da escola para refletirem sua realidade.</p>
+        </div>
+      </div>
+
+      <div class="settings-shell">
+        <aside class="settings-side">
+          <p class="settings-side__title">Seções</p>
+          <nav class="settings-side__nav">
+            <button class="settings-nav-btn is-active" data-set-tab="turma"><span>🎒</span> Turma e Matérias</button>
+            <button class="settings-nav-btn" data-set-tab="escolas"><span>🏫</span> Escolas</button>
+            <button class="settings-nav-btn" data-set-tab="academic"><span>📅</span> Calendário e Notas</button>
+            <button class="settings-nav-btn" data-set-tab="alertas"><span>🔔</span> Alertas</button>
+            <button class="settings-nav-btn" data-set-tab="ia"><span>✨</span> Inteligência Artificial</button>
+            <button class="settings-nav-btn" data-set-tab="professor"><span>👤</span> Professor</button>
+          </nav>
+        </aside>
+
+        <div class="settings-main">
+          <!-- Turma e Matérias -->
+          <section class="settings-section is-active" data-set-pane="turma">
+            <h3>Turma e Matérias</h3>
+            <p class="settings-section__sub">Selecione a turma para configurar suas matérias. Cada turma pode ter um conjunto próprio.</p>
+
+            <label class="field">
+              <span>Turma</span>
+              <select id="set-turma-select"></select>
+            </label>
+
+            <div style="margin:18px 0 6px 0;font-size:0.78rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-3);">Matérias da turma</div>
+            <div id="set-materias-list" class="materias-list"></div>
+            <button class="btn btn--soft btn--sm" data-action="add-materia">＋ Adicionar matéria</button>
+          </section>
+
+          <!-- Calendário e Notas -->
+          <section class="settings-section" data-set-pane="academic">
+            <h3>Calendário e Notas</h3>
+            <p class="settings-section__sub">Períodos do ano letivo, quantidade de avaliações por período e critérios de aprovação.</p>
+
+            <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin:6px 0 10px;">Períodos</div>
+            <div class="field-group">
+              <label class="field">
+                <span>Períodos por ano</span>
+                <select id="set-bimestres">
+                  <option value="2">2 semestres</option>
+                  <option value="3">3 trimestres</option>
+                  <option value="4" selected>4 bimestres</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Período atual</span>
+                <select id="set-bimestre-atual"></select>
+              </label>
+              <label class="field">
+                <span>Avaliações por período</span>
+                <select id="set-avaliacoes">
+                  <option value="2">2 avaliações</option>
+                  <option value="3">3 avaliações</option>
+                  <option value="4" selected>4 avaliações</option>
+                  <option value="5">5 avaliações</option>
+                  <option value="6">6 avaliações</option>
+                </select>
+              </label>
+            </div>
+
+            <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-3);margin:18px 0 10px;">Critérios de aprovação</div>
+            <div class="field-group">
+              <label class="field">
+                <span>Média mínima (0–10)</span>
+                <input type="number" id="set-media-minima" step="0.1" min="0" max="10" value="6.0" />
+              </label>
+              <label class="field">
+                <span>Presença mínima (%)</span>
+                <input type="number" id="set-presenca-min" step="1" min="0" max="100" value="75" />
+              </label>
+            </div>
+            <p style="font-size:0.82rem;color:var(--ink-3);margin:8px 0 0;font-style:italic;">
+              Aluno é considerado aprovado quando atinge a média mínima E mantém presença acima do percentual mínimo.
+            </p>
+          </section>
+
+          <!-- Alertas -->
+          <section class="settings-section" data-set-pane="alertas">
+            <h3>Alertas automáticos</h3>
+            <p class="settings-section__sub">Habilite ou desabilite os tipos de alertas que aparecerão na visão da turma.</p>
+
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <label class="checkbox" style="font-size:0.95rem;color:var(--ink);">
+                <input type="checkbox" id="set-alert-faltas" checked />
+                <span>3+ faltas em 7 dias (crítico)</span>
+              </label>
+              <label class="checkbox" style="font-size:0.95rem;color:var(--ink);">
+                <input type="checkbox" id="set-alert-comp" checked />
+                <span>Comportamento negativo recorrente</span>
+              </label>
+              <label class="checkbox" style="font-size:0.95rem;color:var(--ink);">
+                <input type="checkbox" id="set-alert-part" checked />
+                <span>Queda de participação</span>
+              </label>
+              <label class="checkbox" style="font-size:0.95rem;color:var(--ink);">
+                <input type="checkbox" id="set-alert-ativ" checked />
+                <span>Atividades não realizadas</span>
+              </label>
+              <label class="checkbox" style="font-size:0.95rem;color:var(--ink);">
+                <input type="checkbox" id="set-alert-nota" checked />
+                <span>Nota baixa em alguma matéria</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Escolas (lista) -->
+          <section class="settings-section" data-set-pane="escolas">
+            <h3>Escolas</h3>
+            <p class="settings-section__sub">Cadastre as escolas onde você leciona. Ao criar uma turma, você poderá vinculá-la a uma escola — esses dados aparecem no cabeçalho dos PDFs gerados.</p>
+
+            <div id="set-escolas-list" class="escolas-list"></div>
+
+            <button class="btn btn--soft btn--sm" data-action="add-escola" style="margin-top:14px;">＋ Adicionar escola</button>
+          </section>
+
+          <!-- Inteligência Artificial -->
+          <section class="settings-section" data-set-pane="ia">
+            <h3>Inteligência Artificial</h3>
+            <p class="settings-section__sub">Configure uma chave de API para gerar relatórios mais personalizados com IA. Recomendamos o <strong>Google Gemini</strong>, que tem nível gratuito generoso.</p>
+
+            <div class="ia-info-card">
+              <div class="ia-info-card__icon">✨</div>
+              <div>
+                <strong>Como obter sua chave grátis (Google Gemini):</strong>
+                <ol>
+                  <li>Acesse <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> e faça login com uma conta Google</li>
+                  <li>Clique em <strong>Create API key</strong></li>
+                  <li>Copie a chave gerada e cole no campo abaixo</li>
+                </ol>
+                <p class="ia-info-card__hint">Sua chave fica salva apenas neste navegador (não é enviada a nenhum servidor além do Google). O nível gratuito permite cerca de 1.000 relatórios por dia, sem necessidade de cartão de crédito.</p>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Provedor</span>
+              <select id="set-ia-provedor">
+                <option value="gemini">Google Gemini (recomendado)</option>
+                <option value="openai">OpenAI (ChatGPT)</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Chave de API</span>
+              <input type="password" id="set-ia-key" placeholder="Cole sua chave aqui (ex: AIza...)" autocomplete="off" />
+            </label>
+
+            <label class="field">
+              <span>Modelo</span>
+              <select id="set-ia-model">
+                <option value="gemini-2.5-flash">Gemini 2.5 Flash (rápido, gratuito)</option>
+                <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (mais rápido)</option>
+                <option value="gemini-2.5-pro">Gemini 2.5 Pro (melhor qualidade)</option>
+              </select>
+            </label>
+
+            <button class="btn btn--ghost btn--sm" data-action="test-ia" style="margin-top:8px;">Testar conexão</button>
+            <span id="ia-test-result" style="margin-left:10px;font-size:0.86rem;"></span>
+          </section>
+
+          <!-- Professor -->
+          <section class="settings-section" data-set-pane="professor">
+            <h3>Dados do Professor</h3>
+            <p class="settings-section__sub">Estes dados aparecem nos cabeçalhos de relatórios e boletins exportados.</p>
+
+            <label class="field">
+              <span>Nome do professor(a)</span>
+              <input type="text" id="set-professor" />
+            </label>
+            <label class="field">
+              <span>Ano letivo</span>
+              <input type="text" id="set-ano-letivo" placeholder="Ex: 2026" />
+            </label>
+          </section>
+
+          <div class="settings-footer">
+            <button class="btn btn--ghost btn--sm" data-action="back-from-settings">Cancelar</button>
+            <button class="btn btn--primary btn--sm" data-action="save-settings">Salvar configurações</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ========================== MODAIS ========================== -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- LIBS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="module" src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
