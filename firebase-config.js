@@ -16,12 +16,12 @@
 // Substitua os valores abaixo pelos do seu projeto Firebase.
 // Você encontra em: Firebase Console → Configurações do projeto → Geral → Seus apps
 window.firebaseConfig = {
-  apiKey: "",              // Ex: "AIzaSyD..."
-  authDomain: "",          // Ex: "classcontrol-xyz.firebaseapp.com"
-  projectId: "",           // Ex: "classcontrol-xyz"
-  storageBucket: "",       // Ex: "classcontrol-xyz.appspot.com"
-  messagingSenderId: "",   // Ex: "123456789012"
-  appId: ""                // Ex: "1:123:web:abc..."
+  apiKey: "AIzaSyC3h3OfpLHpoCMNxg65EcF2fIK6Bgj-Now"
+  authDomain: "controlclass.firebaseapp.com"
+  projectId: "controlclass"
+  storageBucket: "controlclass.firebasestorage.app"
+  messagingSenderId: "78435242190"
+  appId: "1:78435242190:web:6d72f97443b156f9b5c09f"
 };
 // ========================================================
 
